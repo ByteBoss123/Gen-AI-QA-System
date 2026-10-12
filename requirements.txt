@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+numpy
+faiss-cpu
+sentence-transformers
+transformers
+torch
+tqdm

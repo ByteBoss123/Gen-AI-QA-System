@@ -1,5 +1,5 @@
 # Generative AI QA System
-### FLAN-T5 · BERT · FAISS · FastAPI · React
+### FLAN-T5 · Sentence-Transformers · FAISS · FastAPI · React
 
 A support-desk QA prototype: agents ask questions in plain language over 712 generated support documents, get a
 generated answer with a confidence score, and low-confidence answers are routed to a human review queue.
@@ -28,7 +28,7 @@ User query
 │                                                     │
 │  3. Confidence Scoring                              │
 │     • Retrieval score  (cosine similarity, FAISS)   │
-│     • Entailment score (NLI cross-encoder, BERT)    │
+│     • Entailment score (NLI cross-encoder, MiniLM)  │
 │     • Weighted blend → [0.0 – 1.0]                  │
 │                                                     │
 │  4. Confidence Routing                              │
@@ -52,15 +52,11 @@ qa_system/
 │   ├── corpus_builder.py    # generates 700+ synthetic documents
 │   ├── indexer.py           # embeds docs + builds FAISS index
 │   ├── generator.py         # FLAN-T5 answer generation
-│   ├── confidence_scorer.py # BERT NLI + retrieval confidence
+│   ├── confidence_scorer.py # NLI + retrieval confidence
 │   └── server.py            # FastAPI REST server
 ├── frontend/
-│   ├── src/
-│   │   ├── App.jsx          # main React UI
-│   │   └── main.jsx
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.js
+│   └── src/
+│       └── App.jsx          # React UI (component only; no Vite scaffold committed yet)
 ├── data/
 │   └── documents/
 │       └── corpus.json      # generated document corpus
@@ -77,24 +73,22 @@ qa_system/
 ### 1. Install Python dependencies
 
 ```bash
-cd qa_system
 pip install -r requirements.txt
 ```
 
 ### 2. Generate the document corpus
 
 ```bash
-python backend/corpus_builder.py
+python -m backend.corpus_builder
 # → data/documents/corpus.json  (712 documents)
 ```
 
 ### 3. Build the FAISS index
 
 ```bash
-python backend/indexer.py
+python -m backend.indexer
 # → models/docs.index
 # → models/docs_metadata.pkl
-# Takes ~30s on CPU
 ```
 
 ### 4. Start the API server
@@ -106,12 +100,8 @@ uvicorn backend.server:app --host 0.0.0.0 --port 8000 --reload
 
 ### 5. Start the React frontend
 
-```bash
-cd frontend
-npm install
-npm run dev
-# → http://localhost:3000
-```
+`frontend/src/App.jsx` is the React component only. To run it, drop it into a Vite React app
+(`npm create vite@latest`) pointed at the API on port 8000.
 
 ---
 
@@ -137,8 +127,8 @@ npm run dev
 }
 ```
 
-Set `use_flan: true` to enable FLAN-T5 generation (requires ~500MB model download).  
-Set `use_nli: true` to enable BERT NLI confidence scoring (slower, more accurate).
+Set `use_flan: true` to enable FLAN-T5 generation (downloads `google/flan-t5-base` on first use).  
+Set `use_nli: true` to add an NLI cross-encoder check (`cross-encoder/nli-MiniLM2-L6-H768`) to the confidence score.
 
 ### Query response
 
@@ -168,7 +158,7 @@ The system computes confidence using two complementary signals:
 | Signal | Model | Weight |
 |--------|-------|--------|
 | Retrieval score | FAISS cosine similarity | 55% |
-| Entailment score | BERT NLI cross-encoder | 45% |
+| Entailment score | NLI cross-encoder (MiniLM) | 45% |
 
 **Routing thresholds:**
 - `≥ 0.75` → **High** — serve directly to agent
@@ -181,18 +171,5 @@ The system computes confidence using two complementary signals:
 ## Switching to FLAN-T5 Generation
 
 By default the server uses fast extractive retrieval (no model download needed).  
-To enable full FLAN-T5 generation, send `"use_flan": true` in your request — the model (~250MB) downloads automatically on first use.
+To enable full FLAN-T5 generation, send `"use_flan": true` in your request — the model downloads automatically on first use.
 
-To enable it globally, set `USE_FLAN=true` in your environment.
-
----
-
-## Environment Variables
-
-```bash
-USE_FLAN=false         # enable FLAN-T5 generation globally
-USE_NLI=false          # enable NLI confidence scoring globally
-PORT=8000              # API server port
-CORPUS_PATH=data/documents/corpus.json
-INDEX_DIR=models
-```
