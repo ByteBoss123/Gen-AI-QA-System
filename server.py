@@ -95,7 +95,6 @@ class StatsResponse(BaseModel):
     medium_confidence_pct: float
     low_confidence_pct: float
     review_queue_size: int
-    accuracy_estimate: float
     documents_indexed: int
 
 
@@ -281,7 +280,6 @@ def get_stats():
             medium_confidence_pct=0.0,
             low_confidence_pct=0.0,
             review_queue_size=len(review_queue),
-            accuracy_estimate=0.84,
             documents_indexed=len(_docs_metadata) if _docs_metadata else 0,
         )
 
@@ -296,7 +294,6 @@ def get_stats():
         medium_confidence_pct=round(levels.count("medium") / n * 100, 1),
         low_confidence_pct=round(levels.count("low") / n * 100, 1),
         review_queue_size=len(review_queue),
-        accuracy_estimate=0.84,
         documents_indexed=len(_docs_metadata) if _docs_metadata else 0,
     )
 

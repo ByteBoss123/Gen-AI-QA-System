@@ -281,12 +281,10 @@ export default function App() {
           display: "flex", gap: 8, padding: "10px 20px",
           borderBottom: "0.5px solid #e5e5e2", background: "#fff",
         }}>
-          <StatCard value="84%" label="Accuracy" color="#1D9E75" />
           <StatCard value={`${stats.total_queries}`} label="Queries" />
           <StatCard value={`${Math.round((stats.avg_confidence || 0) * 100)}%`} label="Avg confidence" color="#185FA5" />
           <StatCard value={stats.review_queue_size} label="In review" color="#BA7517" />
-          <StatCard value="-30%" label="Follow-up time" color="#1D9E75" />
-          <StatCard value="-18%" label="Wrong responses" color="#1D9E75" />
+          <StatCard value={`${stats.low_confidence_pct ?? 0}%`} label="Sent to review" color="#D85A30" />
         </div>
       )}
 
@@ -387,7 +385,7 @@ export default function App() {
             <StatCard value={stats.total_queries} label="Total queries" />
             <StatCard value={`${Math.round(stats.avg_confidence * 100)}%`} label="Avg confidence" color="#185FA5" />
             <StatCard value={stats.review_queue_size} label="Pending review" color="#BA7517" />
-            <StatCard value={`${stats.accuracy_estimate * 100}%`} label="Accuracy" color="#1D9E75" />
+            <StatCard value={`${stats.medium_confidence_pct}%`} label="Medium confidence" color="#BA7517" />
             <StatCard value={`${stats.high_confidence_pct}%`} label="High confidence" color="#1D9E75" />
             <StatCard value={`${stats.low_confidence_pct}%`} label="Low confidence" color="#D85A30" />
           </div>

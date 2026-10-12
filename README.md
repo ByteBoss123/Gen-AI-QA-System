@@ -1,8 +1,12 @@
 # Generative AI QA System
 ### FLAN-T5 · BERT · FAISS · FastAPI · React
 
-An AI-powered support tool where agents query 700+ documents in plain language.  
-84% accuracy · Confidence flagging cut follow-up time 30% · -18% wrong responses vs keyword matching.
+A support-desk QA prototype: agents ask questions in plain language over 712 generated support documents, get a
+generated answer with a confidence score, and low-confidence answers are routed to a human review queue.
+
+> **Evaluation status.** The corpus is synthetic (`corpus_builder.py`) and there is no labeled question set, so
+> this repo makes no accuracy claim. Earlier versions stated "84% accuracy", "-18% wrong responses" and "30% less
+> follow-up time"; none was measured (the API returned a hard-coded 0.84), and they have been removed.
 
 ---
 
@@ -171,7 +175,6 @@ The system computes confidence using two complementary signals:
 - `0.50–0.74` → **Medium** — serve with visual warning
 - `< 0.50` → **Low** — auto-route to review queue
 
-This routing reduced wrong responses by **18%** vs keyword-only matching and cut follow-up correction time by **30%**.
 
 ---
 

@@ -9,10 +9,7 @@ Scores answer quality using two signals:
 
 Final confidence = weighted blend of both signals.
 
-The scorer is the key mechanism that:
-  - Flags low-confidence answers for human review
-  - Reduced wrong responses 18% vs keyword matching
-  - Cut follow-up time 30% by routing uncertain answers early
+The scorer flags low-confidence answers for human review.
 """
 
 from __future__ import annotations
