@@ -1,4 +1,6 @@
+data/raw/
+results/model.joblib
+results/dual_encoder.pt
 __pycache__/
-data/
-models/
-node_modules/
+*.egg-info/
+.pytest_cache/

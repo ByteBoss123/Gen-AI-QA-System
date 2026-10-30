@@ -1,0 +1,168 @@
+{
+  "data": {
+    "source": "InsuranceQA V2 (Feng et al., ASRU 2015): real customer questions, professional answers",
+    "knowledge_base_answers": 27413,
+    "questions": {
+      "train": 12889,
+      "valid": 2000,
+      "test": 2000
+    },
+    "candidates_per_question": 100
+  },
+  "reranker_best_iteration": 406,
+  "validation": {
+    "bm25_only": {
+      "precision_at_1": 0.1955,
+      "hit_at_5": 0.365,
+      "mrr": 0.2783,
+      "gold_in_candidates": 0.747
+    },
+    "bm25_plus_reranker": {
+      "precision_at_1": 0.253,
+      "hit_at_5": 0.449,
+      "mrr": 0.3472,
+      "gold_in_candidates": 0.747
+    }
+  },
+  "test": {
+    "bm25_only": {
+      "precision_at_1": 0.211,
+      "hit_at_5": 0.384,
+      "mrr": 0.2959,
+      "gold_in_candidates": 0.7595
+    },
+    "bm25_plus_reranker": {
+      "precision_at_1": 0.281,
+      "hit_at_5": 0.468,
+      "mrr": 0.3716,
+      "gold_in_candidates": 0.7595
+    }
+  },
+  "test_500_pool_benchmark": {
+    "precision_at_1": 0.27,
+    "hit_at_5": 0.4555,
+    "mrr": 0.3614,
+    "gold_in_candidates": 0.8125
+  },
+  "routing": {
+    "target_precision_on_validation": 0.8,
+    "threshold": 0.6063,
+    "test_auto_answered_share": 0.0905,
+    "test_accuracy_when_auto_answered": 0.768,
+    "test_accuracy_if_everything_auto_answered": 0.281,
+    "test_questions_to_human": 1819,
+    "test_coverage_curve": [
+      {
+        "threshold": 0.0738,
+        "auto_answered": 0.9,
+        "accuracy_when_auto": 0.3067
+      },
+      {
+        "threshold": 0.0934,
+        "auto_answered": 0.8,
+        "accuracy_when_auto": 0.3312
+      },
+      {
+        "threshold": 0.1152,
+        "auto_answered": 0.7,
+        "accuracy_when_auto": 0.3621
+      },
+      {
+        "threshold": 0.1428,
+        "auto_answered": 0.6,
+        "accuracy_when_auto": 0.3983
+      },
+      {
+        "threshold": 0.1765,
+        "auto_answered": 0.5,
+        "accuracy_when_auto": 0.442
+      },
+      {
+        "threshold": 0.2224,
+        "auto_answered": 0.4,
+        "accuracy_when_auto": 0.4913
+      },
+      {
+        "threshold": 0.292,
+        "auto_answered": 0.3,
+        "accuracy_when_auto": 0.5517
+      },
+      {
+        "threshold": 0.399,
+        "auto_answered": 0.2,
+        "accuracy_when_auto": 0.6475
+      },
+      {
+        "threshold": 0.5865,
+        "auto_answered": 0.1,
+        "accuracy_when_auto": 0.765
+      }
+    ]
+  },
+  "calibration_test_brier": 0.1567,
+  "feature_importance_gain": {
+    "bm25_rel_top": 212178.1,
+    "bm25_rank": 180463.2,
+    "tfidf_cos": 148493.8,
+    "glove_align": 101070.0,
+    "overlap": 52163.9,
+    "dual_rank": 39203.0,
+    "dual_cos": 26567.6,
+    "lsa_cos": 25214.3,
+    "bm25": 21855.6,
+    "glove_cos": 10440.0,
+    "lsa_rank_in_cands": 9483.6,
+    "answer_len_log": 8715.8,
+    "question_len": 2346.7
+  },
+  "by_domain_test_precision_at_1": {
+    "life-insurance": {
+      "questions": 514,
+      "precision_at_1": 0.3307
+    },
+    "medicare-insurance": {
+      "questions": 251,
+      "precision_at_1": 0.255
+    },
+    "auto-insurance": {
+      "questions": 249,
+      "precision_at_1": 0.2209
+    },
+    "health-insurance": {
+      "questions": 245,
+      "precision_at_1": 0.3388
+    },
+    "home-insurance": {
+      "questions": 201,
+      "precision_at_1": 0.1642
+    },
+    "renters-insurance": {
+      "questions": 140,
+      "precision_at_1": 0.1286
+    },
+    "disability-insurance": {
+      "questions": 102,
+      "precision_at_1": 0.4314
+    },
+    "retirement-plans": {
+      "questions": 95,
+      "precision_at_1": 0.2947
+    },
+    "annuities": {
+      "questions": 94,
+      "precision_at_1": 0.2553
+    },
+    "long-term-care-insurance": {
+      "questions": 89,
+      "precision_at_1": 0.3933
+    },
+    "critical-illness-insurance": {
+      "questions": 17,
+      "precision_at_1": 0.4118
+    },
+    "other-insurance": {
+      "questions": 3,
+      "precision_at_1": 0.3333
+    }
+  }
+}
